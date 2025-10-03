@@ -1,0 +1,87 @@
+
+#include <iostream>
+using namespace std;
+
+//Клас Людина
+class Person {
+    string name; // ім'я
+    int age;     // вік
+public:
+    Person() : name(""), age(0) {}
+    Person(string n, int a) : name(n), age(a) {}
+
+    void print() const {
+        cout << "Ім'я: " << name << ", Вік: " << age << endl;
+    }
+};
+
+//Клас Квартира
+class Flat {
+    Person* people; // масив мешканців
+    int count;      // кількість мешканців
+public:
+    Flat() : people(nullptr), count(0) {}
+    Flat(Person* p, int c) {
+        count = c;
+        people = new Person[count];
+        for (int i = 0; i < count; i++) {
+            people[i] = p[i];
+        }
+    }
+    ~Flat() { delete[] people; }
+
+    void print() const {
+        cout << "Квартира, мешканці:" << endl;
+        for (int i = 0; i < count; i++) {
+            people[i].print();
+        }
+    }
+};
+
+//Клас Дім
+class House {
+    Flat* flats; // масив квартир
+    int count;   // кількість квартир
+public:
+    House() : flats(nullptr), count(0) {}
+    House(Flat* f, int c) {
+        count = c;
+        flats = new Flat[count];
+        for (int i = 0; i < count; i++) {
+            flats[i] = f[i];
+        }
+    }
+    ~House() { delete[] flats; }
+
+    void print() const {
+        cout << "Будинок має " << count << " квартир:" << endl;
+        for (int i = 0; i < count; i++) {
+            cout << "--- Квартира " << i + 1 << " ---" << endl;
+            flats[i].print();
+        }
+    }
+};
+
+// Головна програма
+int main() {
+    // Створюємо людей
+    Person p1("Іван", 30);
+    Person p2("Марія", 25);
+    Person p3("Петро", 40);
+
+    // Створюємо квартири
+    Person arr1[] = { p1, p2 };
+    Person arr2[] = { p3 };
+    Flat f1(arr1, 2);
+    Flat f2(arr2, 1);
+
+    // Створюємо будинок
+    Flat flatsArr[] = { f1, f2 };
+    House h(flatsArr, 2);
+
+    // Виводимо інформацію
+    h.print();
+
+    return 0;
+}
+
